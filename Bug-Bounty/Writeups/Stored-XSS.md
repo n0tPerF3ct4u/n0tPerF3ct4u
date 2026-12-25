@@ -1,105 +1,38 @@
-Mission 002: Stored Cross-Site Scripting (Stored XSS)
+# Mission 002: Stored Cross-Site Scripting (XSS)
 
-Author: n0tPerF3ct4u
-Category: Web Application Security
-Difficulty: Beginner
-Platform: PortSwigger Web Security Academy
-Status: Learning Documentation
+**Category:** Web Application Security  
+**Difficulty:** Beginner  
+**Status:** Learning Guide
 
----
+## Objective
+Understand how stored user content can later be rendered unsafely in a browser.
 
-1. Objective
+## Overview
+Stored XSS occurs when an application saves untrusted content and later displays it without suitable output encoding or sanitization. Common locations include comments, profiles, forum posts, and reviews.
 
-Understand how Stored Cross-Site Scripting occurs when an application stores untrusted user input and later renders it in a browser without appropriate output encoding.
+## Authorized Lab Methodology
+1. Use a dedicated stored-XSS training lab.
+2. Identify a field that saves user-controlled content.
+3. Submit a harmless marker and confirm whether it persists after reloading.
+4. Inspect how the saved content is rendered.
+5. Determine the output context and whether appropriate encoding is used.
+6. Follow the lab's intended proof-of-concept instructions and record only what you observe.
 
-2. Vulnerability Overview
+## Impact
+Depending on context, stored content may affect multiple users who view the affected page. Do not assume account takeover or sensitive-data exposure unless the lab evidence demonstrates it.
 
-Stored XSS is a client-side security vulnerability in which injected content is permanently or persistently stored by an application and subsequently delivered to users.
+## Remediation
+- Contextually encode output every time data is rendered.
+- Sanitize HTML when rich text is a required feature.
+- Use safe templating and DOM APIs.
+- Restrict allowed markup and attributes.
+- Apply Content Security Policy as defense-in-depth.
 
-Common locations include:
+## Evidence to Record
+Input location, persistence behavior, page where it is rendered, affected roles, sanitized evidence, and reproducible steps.
 
-- Comment sections
-- User profiles
-- Forum posts
-- Product reviews
-- Message boards
-
-3. Potential Impact
-
-Depending on the application and security controls, Stored XSS may result in:
-
-- JavaScript execution in users' browsers.
-- Unauthorized actions in the application's context.
-- Exposure of information accessible to the affected page.
-- Compromise of user interactions and application integrity.
-
-4. Authorized Testing Environment
-
-Platform: PortSwigger Web Security Academy
-
-Topic: Stored Cross-Site Scripting
-
-https://portswigger.net/web-security/cross-site-scripting/stored
-
-Testing must remain within authorized training environments.
-
-5. Testing Methodology
-
-1. Identify application fields that accept user input.
-2. Determine whether submitted content is stored.
-3. Revisit the page where the content is displayed.
-4. Inspect how the stored input is rendered.
-5. Determine whether output encoding is applied correctly.
-6. Verify behavior using a harmless proof of concept in the authorized lab.
-7. Document observations and evidence.
-
-6. Proof of Concept
-
-For an authorized training lab, a basic demonstration payload is:
-
-<script>alert(1)</script>
-
-The payload is only a learning example. Whether it executes depends on the rendering context and application defenses.
-
-7. Root Cause
-
-The application stores untrusted input and later renders it in an unsafe context without appropriate output encoding or sanitization.
-
-8. Recommended Remediation
-
-- Apply context-aware output encoding.
-- Validate input according to business requirements.
-- Use secure templating systems.
-- Sanitize HTML when rich-text input is required.
-- Avoid unsafe DOM manipulation.
-- Implement Content Security Policy as an additional defense.
-- Apply secure coding practices throughout the application.
-
-9. Stored XSS vs Reflected XSS
-
-Aspect| Reflected XSS| Stored XSS
-Input handling| Reflected immediately| Stored by application
-Persistence| Usually temporary| Persistent
-Delivery| Crafted request or link| Stored content displayed later
-Potential victims| Request recipient| Users viewing affected content
-
-10. Learning Outcomes
-
-- Understand persistent client-side injection.
-- Recognize unsafe storage and rendering patterns.
-- Understand output encoding.
-- Learn responsible vulnerability reporting.
-- Practice remediation techniques.
-
-11. References
-
+## References
 - https://portswigger.net/web-security/cross-site-scripting/stored
 - https://owasp.org/www-community/attacks/xss/
 
----
-
-Repository: n0tPerF3ct4u
-Mission: 002
-Mindset: Think like an attacker. Secure like a defender.
-
-Documentation example only. Add verified lab observations before presenting this as a completed vulnerability finding.
+*Learning guide only. Add verified lab observations before marking this as a completed finding.*
